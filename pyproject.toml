@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-graph-reasoner"
+version = "1.0.0"
+description = "Knowledge graph builder and reasoner from scratch: rule-based entity/relation extraction with provenance, typed triple store, contradiction detection, inverse/symmetric/transitive inference with explanation traces, pattern queries, multi-hop path finding, and JSON/DOT/SVG export. Standard library only, fully offline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+kgraph = "kgraph.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
