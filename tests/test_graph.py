@@ -56,7 +56,7 @@ def test_capital_contradiction_detected():
 
 
 def test_born_in_contradiction_detected():
-    graph = build_graph()
+    graph = GraphStore()
     graph.add_triple("A", "born_in", "X")
     graph.add_triple("A", "born_in", "Y")
     conflicts = graph.contradictions()
