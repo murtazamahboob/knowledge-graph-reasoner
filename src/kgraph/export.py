@@ -40,7 +40,7 @@ def to_json(graph: GraphStore) -> str:
 def to_dot(graph: GraphStore) -> str:
     lines = ["digraph knowledge_graph {", '  rankdir="LR";']
     for name in graph.entities():
-        lines.append(f'  "{name}" [label="{name}\n({graph.entity_type(name)})"];')
+        lines.append(f'  "{name}" [label="{name}\\n({graph.entity_type(name)})"];')
     for triple in graph.all_triples():
         style = ' [style="dashed"]' if triple.inferred else ""
         lines.append(
